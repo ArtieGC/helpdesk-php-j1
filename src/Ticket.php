@@ -33,24 +33,74 @@ class Ticket {
         $this->status;
     }
 
-    public function changeTitle() : void
+    public function changeTitle(string $newTitle): void
     {
-        $this->title = "Imprimante hors service";
+        if (trim($newTitle) === "") {
+            throw new InvalidArgumentException("Le titre ne peut pas être vide.");
+        }
+
+        $this->title = $newTitle;
     }
 
-    public function changePriority() : void
-        {
-            $this->priority = "Prioritaire";
+
+    public function changePriority(string $priority): void
+    {
+        $allowedPriorities = [
+            "basse",
+            "normale",
+            "haute",
+            "critique"
+        ];
+
+        if (!in_array($priority, $allowedPriorities, true)) {
+            throw new InvalidArgumentException("Priorité invalide.");
         }
 
-    public function close() : void
+        $this->priority = $priority;
+    }
+
+
+    public function close(string $status) : void
         {
-            $this->status = "Close";
+        $allowedStatus = [
+            "ouvert",
+            "en_cours",
+            "ferme"
+        ];
+
+        if (!in_array($status, $allowedStatus, true)) {
+            throw new InvalidArgumentException("Statut invalide.");
+        }
+
+            $this->status = $status;
         }
 
 
 
+    public function getId() : string
+    {
+        return $this->id;
+    }
 
+    public function getTitle(): string
+    {
+        return $this->title;
+    }
+
+    public function getDescription(): string
+    {
+        return $this->description;
+    }
+
+    public function getPriority(): string
+    {
+        return $this->priority;
+    }
+
+    public function getStatus(): string
+    {
+        return $this->status;
+    }
 
 
 };

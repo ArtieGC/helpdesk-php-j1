@@ -26,11 +26,12 @@ $ticket3 = new Ticket(
     "",
     ""
 );
+
 echo $ticket3->display();
 echo " ---------- ";
-$ticket3->changeTitle();
-$ticket3->changePriority();
-$ticket3->close();
+$ticket3->changeTitle("s");
+$ticket3->changePriority("basse");
+$ticket3->close("ouvert");
 echo $ticket3->display();
 
 ?>
