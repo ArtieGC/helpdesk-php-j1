@@ -1,6 +1,3 @@
-# Contexte
-Le compte-rendu de mon j1 est déjà disponible sur la branche compte-rendu-j1 du github : https://github.com/ArtieGC/helpdesk-php-j1
-
 # Helpdesk
 Application interne de gestion des incidents informatiques, en PHP orienté objet.
 
@@ -17,8 +14,9 @@ php tests/test-ticket.php
 - Changer son état et le fermer
 - Refuser les valeurs invalides
 
-# Remarques
+# Remarques jour 1
 J'ai préféré paufiné les activités obligatoires plutôt que de passer aux complémentaires de manière à ce qu'un maximum de bugs soient évités d'office.
 Par exemple j'ai rajouté des valeurs par défaut pour que si un ticket posséde des objets vides il y est quand même une valeur par défaut
+Le compte-rendu de mon j1 est déjà disponible sur la branche compte-rendu-J1 du github : https://github.com/ArtieGC/helpdesk-php-j1
 
 De plus mes fichiers modélisations et bilan-j1 sont disponibles en .md et en .pdf dans le dossier /docs
