@@ -1,6 +1,5 @@
 # Modélisation du Helpdesk, Activité 1
 
-
 # Contexte
 Une entreprise a des défaillances techniques, pour aider les techniciens à les résoudre un "helpdesk" doit être créé, celui ci doit permettre aux techniciens de voir les tickets créés par les utilisateurs qui pourront donc créer des tickets. Ces tickets doivent être consultables et modifiables. Ils doivent contenir un ID, un titre, une description, une priorité, un état et une date de création.
 
