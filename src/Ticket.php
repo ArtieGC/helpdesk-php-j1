@@ -1,36 +1,36 @@
 <?php
 class Ticket {
 
-    private string $id = "";
+    private int $id = 0;
     private string $title = "";
     private string $description = "";
-    private string $priority = "normal";
-    private string $status = "open" ;
+    private string $priority = "normale";
+    private string $status = "ouvert" ;
 
     public function __construct(
-        string $id,
+        int $id,
         string $title,
         string $description,
-        string $priority,
-        string $status
+        string $priority = "normale",
+        string $status = "ouvert"
 
     ){
         $this->id = $id;
-        $this->title = $title;
+        $this->changeTitle($title);
         $this->description = $description;
-        $this->priority = $priority;
-        $this->status = $status;
+        $this->changePriority($priority);
+        $this->close($status);
     }
 
 
 
-    public function display() : string
+    public function display() : void
     {
-        return $this->id. " | " .
+        echo $this->id. " | " .
         $this->title. " | " .
         $this->description. " | " .
         $this->priority. " | " .
-        $this->status;
+        $this->status. "\n";
     }
 
     public function changeTitle(string $newTitle): void
@@ -59,9 +59,8 @@ class Ticket {
         $this->priority = $priority;
     }
 
-
-    public function close(string $status) : void
-        {
+    public function close(string $status = "ferme") : void
+    {
         $allowedStatus = [
             "ouvert",
             "en_cours",
@@ -72,12 +71,10 @@ class Ticket {
             throw new InvalidArgumentException("Statut invalide.");
         }
 
-            $this->status = $status;
-        }
+        $this->status = $status;
+    }
 
-
-
-    public function getId() : string
+    public function getId() : int
     {
         return $this->id;
     }

@@ -27,11 +27,19 @@ $ticket3 = new Ticket(
     ""
 );
 
-echo $ticket3->display();
-echo " ---------- ";
-$ticket3->changeTitle("s");
-$ticket3->changePriority("basse");
-$ticket3->close("ouvert");
-echo $ticket3->display();
+$ticket3->display();
+$ticket3->changeTitle("Imprimante hors service");
+$ticket3->changePriority("haute");
+$ticket3->close();
+$ticket3->display();
+
+$ticket1->changeTitle("PC en panne");
+echo $ticket1->getTitle() . "\n";
+$ticket1->changePriority("critique");
+echo $ticket1->getPriority() . "\n";
+
+// $ticket1->changeTitle("   ");
+// $ticket1->changePriority("urgente++");
+// $ticket1->title = "Test";
 
 ?>
