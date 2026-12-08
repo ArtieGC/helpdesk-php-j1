@@ -1,5 +1,5 @@
 # Contexte
-Le compte-rendu de mon j1 est déjà disponible sur la branche j1 du github : https://github.com/ArtieGC/helpdesk-php-j1
+Le compte-rendu de mon j1 est déjà disponible sur la branche compte-rendu-j1 du github : https://github.com/ArtieGC/helpdesk-php-j1
 
 # Prérequis
 Le TP demande d'être écrit en PHP 8.4, pour des raisons pratiques ma version de PHP est PHP 8.5
