@@ -1,45 +1,51 @@
 <?php
 require_once __DIR__ . '/../src/Ticket.php';
-
+ 
 $ticket1 = new Ticket(
     "1",
     "Ordinateur ne démarre plus",
-    "",
-    "",
-    ""
+    "L'écran reste noir.",
+    "haute",
+    "ouvert"
 );
-
-//echo $ticket1->display();
-
+ 
+echo $ticket1->getTitle() . "\n";
+ 
 $ticket2 = new Ticket(
     "2",
     "Impossible d'accéder à la messagerie",
-    "",
-    "",
-    ""
+    "Mot de passe refusé.",
+    "normale",
+    "ouvert"
 );
-
+ 
+echo $ticket2->getTitle() . "\n";
+ 
 $ticket3 = new Ticket(
     "3",
-    "Problème d'imprimante",
-    "",
-    "",
-    ""
+    "Problème imprimante",
+    "Elle n'imprime plus.",
+    "normale",
+    "ouvert"
 );
-
+ 
+// Scénario de l'activité 3
 $ticket3->display();
 $ticket3->changeTitle("Imprimante hors service");
 $ticket3->changePriority("haute");
 $ticket3->close();
 $ticket3->display();
-
+ 
+// Tests de l'activité 4
 $ticket1->changeTitle("PC en panne");
 echo $ticket1->getTitle() . "\n";
 $ticket1->changePriority("critique");
 echo $ticket1->getPriority() . "\n";
-
+ 
+// Tests d'erreur : enlever les // d'UNE seule ligne à la fois
 // $ticket1->changeTitle("   ");
 // $ticket1->changePriority("urgente++");
 // $ticket1->title = "Test";
-
+ 
 ?>
+ 

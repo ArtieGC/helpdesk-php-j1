@@ -15,6 +15,20 @@ class Ticket {
         string $status = "ouvert"
 
     ){
+
+                if (trim($title) === "") {
+            $title = "Sans titre";
+        }
+        if (trim($description) === "") {
+            $description = "Aucune description";
+        }
+        if (trim($priority) === "") {
+            $priority = "normale";
+        }
+        if (trim($status) === "") {
+            $status = "ouvert";
+        }
+
         $this->id = $id;
         $this->changeTitle($title);
         $this->description = $description;
