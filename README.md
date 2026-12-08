@@ -18,4 +18,4 @@ php tests/test-ticket.php
 J'ai préféré paufiné les activités obligatoires plutôt que de passer aux complémentaires de manière à ce qu'un maximum de bugs soient évités d'office.
 Par exemple j'ai rajouté des valeurs par défaut pour que si un ticket posséde des objets vides il y est quand même une valeur par défaut
 
-De plus mon fichier de modélisation est disponible en .md et en .pdf dans le dossier /docs
+De plus mes fichiers modélisations et bilan-j1 sont disponibles en .md et en .pdf dans le dossier /docs
