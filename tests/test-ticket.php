@@ -1,13 +1,13 @@
 <?php
-/*
 require_once __DIR__ . '/../src/Entity/User.php';
+require_once __DIR__ . '/../src/Entity/Client.php';
 require_once __DIR__ . '/../src/Entity/Comment.php';
 require_once __DIR__ . '/../src/Entity/Ticket.php';
 
-$camille = new User(1, "camille", "Martin", "camille@example.test");
+$camille = new Client(1, "Camille", "Martin", "camille@example.test");
  
 $ticket1 = new Ticket(
-    "1",
+    1,
     "Ordinateur ne démarre plus",
     "L'écran reste noir.",
     $camille,
@@ -18,7 +18,7 @@ $ticket1 = new Ticket(
 echo $ticket1->getTitle() . "\n";
  
 $ticket2 = new Ticket(
-    "2",
+    2,
     "Impossible d'accéder à la messagerie",
     "Mot de passe refusé.",
     $camille,
@@ -29,7 +29,7 @@ $ticket2 = new Ticket(
 echo $ticket2->getTitle() . "\n";
  
 $ticket3 = new Ticket(
-    "3",
+    3,
     "Problème imprimante",
     "Elle n'imprime plus.",
     $camille,
@@ -54,6 +54,6 @@ echo $ticket1->getPriority() . "\n";
 // $ticket1->changeTitle("   ");
 // $ticket1->changePriority("urgente++");
 // $ticket1->title = "Test";
-*/
 ?>
+ 
  

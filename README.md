@@ -25,12 +25,21 @@ De plus mes fichiers modélisations et bilan-j1 sont disponibles en .md et en .p
 
 # Jour 2
 
-# Exécution
-php index.php
-php tests/test-ticket.php
-php tests/UserTest.php avec "php -d zend.assertions=1 tests/TicketTest.php"
+## Exécution
 
-# Remarques jour 2
+Depuis la racine du projet :
+
+php index.php
+php examples/demo_relations.php
+php tests/demo_inheritance.php
+
+## Tests
+
+php tests/test-ticket.php
+php -d zend.assertions=1 tests/TicketTest.php
+php -d zend.assertions=1 tests/UserTest.php
+
+## Remarques jour 2
 L'activité 1 ne contient pas de modidifications en dehors des consignes à part la vérification qui renvoie "Tout les tests sont passés" si toutes les assertions sont vérifiées. Plus rapide qe de vérifier asserttion par assertion.
 
 Tout les fichiers /.../---old.php sont des fichiers correspondant à l'activité 1 et cassés par l'activité 2 ou par le TP2 en général (toujours fonctionnels sur la branche j1 du gitHub)

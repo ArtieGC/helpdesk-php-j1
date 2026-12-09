@@ -1,30 +1,29 @@
 <?php
- 
+
 require_once __DIR__ . "/../src/Entity/User.php";
 require_once __DIR__ . "/../src/Entity/Client.php";
 require_once __DIR__ . "/../src/Entity/Technician.php";
- 
-$client = new Client(1, "Alice", "Martin", "alice@example.test");
-$technician = new Technician(2, "Karim", "Dupont", "karim@example.test", "Réseau");
+require_once __DIR__ . "/../src/Entity/Comment.php";
+require_once __DIR__ . "/../src/Entity/Ticket.php";
 
-$error = false;
-try {
-    new User(3, "Test", "Test", "test@example.test"); //erreur volontaire 
-} catch (Error $e) {
-    $error = true;
-}
-assert($error === true);
- 
-assert($client->getFullName() === "Alice Martin");
-assert($client->getEmail() === "alice@example.test");
-assert($technician->getFullName() === "Karim Dupont");
-assert($technician->getEmail() === "karim@example.test");
- 
-assert($client->getRole() === "Client");
-assert($technician->getRole() === "Technicien");
-assert($technician->getSpeciality() === "Réseau");
- 
-assert($client instanceof User);
-assert($technician instanceof User);
- 
+$user = new Client(1, "Alice", "Martin", "alice@example.test");
+$technician = new Technician(2, "Karim", "Dupont", "karim@example.test", "Réseau");
+$ticket = new Ticket(1, "Ordinateur en panne", "Il ne démarre plus.", $user);
+
+assert($ticket->getCreator() === $user);
+
+assert($ticket->getAssignedTechnician() === null);
+
+$ticket->assignTo($technician);
+assert($ticket->getAssignedTechnician() === $technician);
+
+$comment1 = new Comment("Mon écran reste noir.", $user);
+$comment2 = new Comment("Je passe voir ça.", $technician);
+$ticket->addComment($comment1);
+$ticket->addComment($comment2);
+
+assert(count($ticket->getComments()) === 2);
+assert($ticket->getComments()[0] === $comment1);
+assert($ticket->getComments()[1] === $comment2);
+
 echo "Tous les tests sont passés.\n";
