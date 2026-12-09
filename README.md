@@ -39,6 +39,7 @@ Depuis la racine du projet :
 - php -d zend.assertions=1 tests/TicketTest.php
 - php -d zend.assertions=1 tests/UserTest.php
 
+
 ## Remarques jour 2
 L'activité 1 ne contient pas de modidifications en dehors des consignes à part la vérification qui renvoie "Tout les tests sont passés" si toutes les assertions sont vérifiées. Plus rapide qe de vérifier asserttion par assertion.
 
