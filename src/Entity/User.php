@@ -47,5 +47,8 @@ abstract class User{
     {
         return $this->getFullName() . ' | ' . $this->getEmail();
     }
+
+    abstract public function getRole(): string; //J'avoue que ça c'est Claude qui a eu l'idée, mais au moins les enfants de User auront obligatoirement une signature sinon ça marche pas 
+
 }
 ?>

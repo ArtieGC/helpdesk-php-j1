@@ -33,8 +33,7 @@ php tests/UserTest.php avec "php -d zend.assertions=1 tests/TicketTest.php"
 # Remarques jour 2
 L'activité 1 ne contient pas de modidifications en dehors des consignes à part la vérification qui renvoie "Tout les tests sont passés" si toutes les assertions sont vérifiées. Plus rapide qe de vérifier asserttion par assertion.
 
-Le fichier /Entity/UserOld.php est le fichier correspondant à l'activité 1 tandis que User.php correspond à la classe User à partir de l'activité 2.
-La conséquence est que tout les fichiers /.../---old.- sont des fichiers correspondant à l'activité 1 et cassés par l'activité 2 (toujours fonctionnels sur la branche j1 du gitHub)
+Tout les fichiers /.../---old.php sont des fichiers correspondant à l'activité 1 et cassés par l'activité 2 ou par le TP2 en général (toujours fonctionnels sur la branche j1 du gitHub)
 
 Dans l'activité 2, mes  méthodes sont nommées légérement différemment car je les avaient crées plus tôt et pas envie de les changer pour ne rien casser donc :
 - getName() s'appelle getFullName
