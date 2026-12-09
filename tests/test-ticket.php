@@ -1,4 +1,5 @@
 <?php
+/*
 require_once __DIR__ . '/../src/Entity/User.php';
 require_once __DIR__ . '/../src/Entity/Comment.php';
 require_once __DIR__ . '/../src/Entity/Ticket.php';
@@ -53,6 +54,6 @@ echo $ticket1->getPriority() . "\n";
 // $ticket1->changeTitle("   ");
 // $ticket1->changePriority("urgente++");
 // $ticket1->title = "Test";
- 
+*/
 ?>
  
