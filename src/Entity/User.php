@@ -1,5 +1,5 @@
 <?php 
-class User{
+abstract class User{
     private int $id;
     private string $firstName;
     private string $lastName;
@@ -41,6 +41,11 @@ class User{
     public function getEmail(): string
     {
         return $this->mail;
+    }
+
+    public function getDisplayName(): string
+    {
+        return $this->getFullName() . ' | ' . $this->getEmail();
     }
 }
 ?>
