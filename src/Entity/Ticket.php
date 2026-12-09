@@ -1,5 +1,6 @@
 <?php
-class Ticket {
+require_once __DIR__ . '/../Contract/NotifiableInterface.php';
+class Ticket implements NotifiableInterface {
  
     private int $id = 0;
     private string $title = "";
@@ -131,6 +132,11 @@ class Ticket {
     public function getStatus(): string
     {
         return $this->status;
+    }
+
+    public function getNotificationMessage(): string
+    {
+        return "Le ticket #" . $this->id . " \"" . $this->title . "\" est actuellement " . $this->status . ".";
     }
 
     public function getCreator(): User

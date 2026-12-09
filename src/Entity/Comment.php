@@ -1,6 +1,7 @@
 <?php
+require_once __DIR__ . '/../Contract/NotifiableInterface.php';
  
-class Comment
+class Comment implements NotifiableInterface
 {
     private string $content;
     private User $author;
@@ -15,6 +16,11 @@ class Comment
         $this->author = $author;
     }
  
+    public function getNotificationMessage(): string
+    {
+        return "Nouveau commentaire de " . $this->author->getFullName() . " : " . $this->content;
+    }
+
     public function getContent(): string
     {
         return $this->content;

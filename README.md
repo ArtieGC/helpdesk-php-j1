@@ -48,3 +48,10 @@ Tout les fichiers /.../---old.php sont des fichiers correspondant à l'activité
 Dans l'activité 2, mes  méthodes sont nommées légérement différemment car je les avaient crées plus tôt et pas envie de les changer pour ne rien casser donc :
 - getName() s'appelle getFullName
 - getDisplayName() affiche aussi l'email (j'ai trouvé que ça pouvait être pratique)
+
+## Activité 3 : interface et polymorphisme
+J'ai créé l'interface NotifiableInterface (dossier src/Contract) qui impose la méthode getNotificationMessage(). Ticket et Comment l'implémentent.
+
+La fonction displayNotification() accepte un NotifiableInterface : elle fonctionne avec un ticket ou un commentaire sans connaître leur classe, et sans instanceof. On pourrait ajouter une nouvelle classe notifiable sans la modifier.
+
+Le message d'un commentaire n'indique pas le numéro du ticket, car Comment ne connaît pas son ticket. J'ai préféré ne pas modifier son constructeur pour ne rien casser.
