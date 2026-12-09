@@ -31,7 +31,7 @@ Depuis la racine du projet :
 
 php index.php
 php examples/demo_relations.php
-php tests/demo_inheritance.php
+php examples/demo_inheritance.php
 
 ## Tests
 
