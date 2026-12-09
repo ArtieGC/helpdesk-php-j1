@@ -36,15 +36,13 @@ $ticket3 = new Ticket(
     "normale",
     "ouvert"
 );
- 
-// Scénario de l'activité 3, jour1
+
 $ticket3->display();
 $ticket3->changeTitle("Imprimante hors service");
 $ticket3->changePriority("haute");
 $ticket3->close();
 $ticket3->display();
- 
-// Tests de l'activité 4, jour 1
+
 $ticket1->changeTitle("PC en panne");
 echo $ticket1->getTitle() . "\n";
 $ticket1->changePriority("critique");
