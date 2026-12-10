@@ -4,6 +4,7 @@ use App\Entity\Client;
 use App\Entity\Ticket;
 use App\Entity\Comment;
 use App\Contract\NotifiableInterface;
+require_once __DIR__ . '/../vendor/autoload.php';
 
 function displayNotification(NotifiableInterface $item): void
 {

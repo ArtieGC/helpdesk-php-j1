@@ -1,6 +1,7 @@
 <?php 
 namespace App\Entity;
 
+use App\Contract\NotifiableInterface;
 use InvalidArgumentException;
 
 abstract class User{

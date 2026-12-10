@@ -1,7 +1,7 @@
 <?php
 namespace App\Entity;
 use App\Entity\User;
-
+use App\Contract\NotifiableInterface;
 
 class Technician extends User
 {

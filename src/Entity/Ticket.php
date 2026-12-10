@@ -4,9 +4,9 @@ namespace App\Entity;
 use App\Entity\User;
 use App\Entity\Comment;
 use InvalidArgumentException;
+use App\Contract\NotifiableInterface;
 
-
-class Ticket {
+class Ticket implements NotifiableInterface {
  
     private int $id = 0;
     private string $title = "";
