@@ -32,12 +32,14 @@ Depuis la racine du projet :
 - php index.php
 - php examples/demo_relations.php
 - php examples/demo_inheritance.php
+- php examples/demo_polymorphism.php
 
 ## Tests
 
 - php tests/test-ticket.php
 - php -d zend.assertions=1 tests/TicketTest.php
 - php -d zend.assertions=1 tests/UserTest.php
+- php -d zend.assertions=1 tests/NotificationTest.php
 
 
 ## Remarques jour 2
