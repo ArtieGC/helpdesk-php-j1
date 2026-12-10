@@ -1,10 +1,9 @@
 <?php
 
-require_once __DIR__ . "/../src/Entity/User.php";
-require_once __DIR__ . "/../src/Entity/Client.php";
-require_once __DIR__ . "/../src/Entity/Technician.php";
-require_once __DIR__ . "/../src/Entity/Comment.php";
-require_once __DIR__ . "/../src/Entity/Ticket.php";
+use App\Entity\Client;
+use App\Entity\Technician;
+use App\Entity\Comment;
+use App\Entity\Ticket;
 
 $client = new Client(1, "Alice", "Martin", "alice@example.test");
 $technician = new Technician(2, "Karim", "Dupont", "karim@example.test", "Réseau");

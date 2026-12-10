@@ -7,8 +7,8 @@ Application interne de gestion des incidents informatiques, en PHP orienté obje
 Le TP demande d'être écrit en PHP 8.4, pour des raisons pratiques ma version de PHP est PHP 8.5
 
 ## Exécution 
-php index.php
-php tests/test-ticket.php
+- php index.php
+- php tests/test-ticket.php
 
 ## Fonctionnalités
 - Créer et afficher un ticket
@@ -57,3 +57,13 @@ J'ai créé l'interface NotifiableInterface (dossier src/Contract) qui impose la
 La fonction displayNotification() accepte un NotifiableInterface : elle fonctionne avec un ticket ou un commentaire sans connaître leur classe, et sans instanceof. On pourrait ajouter une nouvelle classe notifiable sans la modifier.
 
 Le message d'un commentaire n'indique pas le numéro du ticket, car Comment ne connaît pas son ticket. J'ai préféré ne pas modifier son constructeur pour ne rien casser.
+
+# Jour 3
+
+## Prérequis d'exécution
+Dans le bash à la racine du projet (je suis sur linux) :
+- sudo dnf install composer
+- composerdump-autoload
+J'ai aussi crée le fichier composer.json pour la configuration de composer
+
+## Exécution
