@@ -1,9 +1,11 @@
 <?php
 
-require_once __DIR__ . "/../src/Entity/User.php";
-require_once __DIR__ . "/../src/Entity/Client.php";
-require_once __DIR__ . "/../src/Entity/Comment.php";
-require_once __DIR__ . "/../src/Entity/Ticket.php";
+use App\Entity\User;
+use App\Entity\Client;
+use App\Entity\Technician;
+use App\Entity\Comment;
+use App\Entity\Ticket;
+use App\Contract\NotifiableInterface;
 
 $client = new Client(1, "Alice", "Martin", "alice@example.test");
 $ticket = new Ticket(12, "Connexion impossible", "Plus de réseau.", $client);

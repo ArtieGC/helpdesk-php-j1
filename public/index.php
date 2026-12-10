@@ -1,9 +1,12 @@
 <?php
- 
-require_once __DIR__ . '/src/Entity/User.php';
-require_once __DIR__ . '/src/Entity/Client.php';
-require_once __DIR__ . '/src/Entity/Comment.php';
-require_once __DIR__ . '/src/Entity/Ticket.php';
+use App\Entity\Ticket;
+use App\Entity\Client;
+
+
+require_once __DIR__ . '/../src/Entity/User.php';
+require_once __DIR__ . '/../src/Entity/Client.php';
+require_once __DIR__ . '/../src/Entity/Comment.php';
+require_once __DIR__ . '/../src/Entity/Ticket.php';
 
 $camille = new Client(1, "Camille", "Martin", "camille@example.test");
  

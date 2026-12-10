@@ -1,6 +1,12 @@
 <?php
-require_once __DIR__ . '/../Contract/NotifiableInterface.php';
-class Ticket implements NotifiableInterface {
+namespace App\Entity;
+
+use App\Entity\User;
+use App\Entity\Comment;
+use InvalidArgumentException;
+
+
+class Ticket {
  
     private int $id = 0;
     private string $title = "";

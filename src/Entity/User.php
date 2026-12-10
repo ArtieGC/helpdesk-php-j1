@@ -1,4 +1,9 @@
 <?php 
+
+namespace App\Entity;
+
+use InvalidArgumentException;
+
 abstract class User{
     private int $id;
     private string $firstName;

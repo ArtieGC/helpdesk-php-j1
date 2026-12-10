@@ -1,4 +1,7 @@
 <?php
+namespace App\Entity;
+use App\Entity\User;
+
 
 class Technician extends User
 {

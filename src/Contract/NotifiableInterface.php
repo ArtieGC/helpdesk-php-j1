@@ -1,4 +1,5 @@
 <?php
+namespace App\Contract;
 
 interface NotifiableInterface
 {
