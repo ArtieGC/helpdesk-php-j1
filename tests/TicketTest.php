@@ -1,9 +1,12 @@
 <?php
+require_once __DIR__ . '/../vendor/autoload.php';
 
-use App\Entity\Client;
-use App\Entity\Technician;
-use App\Entity\Comment;
-use App\Entity\Ticket;
+
+
+use App\Entities\Client;
+use App\Entities\Technician;
+use App\Entities\Comment;
+use App\Entities\Ticket;
 
 $client = new Client(1, "Alice", "Martin", "alice@example.test");
 $technician = new Technician(2, "Karim", "Dupont", "karim@example.test", "Réseau");

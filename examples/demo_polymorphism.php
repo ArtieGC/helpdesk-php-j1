@@ -1,10 +1,10 @@
 <?php
-
-use App\Entity\Client;
-use App\Entity\Ticket;
-use App\Entity\Comment;
-use App\Contract\NotifiableInterface;
 require_once __DIR__ . '/../vendor/autoload.php';
+
+use App\Entities\Client;
+use App\Entities\Ticket;
+use App\Entities\Comment;
+use App\Contract\NotifiableInterface;
 
 function displayNotification(NotifiableInterface $item): void
 {

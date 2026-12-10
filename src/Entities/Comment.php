@@ -1,8 +1,8 @@
 <?php
-namespace App\Entity;
+namespace App\Entities;
 
-use App\Entity\Client;
-use App\Entity\Ticket;
+use App\Entities\Client;
+use App\Entities\Ticket;
 use App\Contract\NotifiableInterface;
 use InvalidArgumentException;
  

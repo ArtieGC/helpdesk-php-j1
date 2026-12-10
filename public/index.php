@@ -1,12 +1,11 @@
 <?php
-use App\Entity\Ticket;
-use App\Entity\Client;
+namespace App\public;
+require_once __DIR__ . '/../vendor/autoload.php';
 
-
-require_once __DIR__ . '/../src/Entity/User.php';
-require_once __DIR__ . '/../src/Entity/Client.php';
-require_once __DIR__ . '/../src/Entity/Comment.php';
-require_once __DIR__ . '/../src/Entity/Ticket.php';
+use App\Entities\Ticket;
+use App\Entities\Client;
+use App\Entities\User;
+use App\Entities\Comment;
 
 $camille = new Client(1, "Camille", "Martin", "camille@example.test");
  

@@ -1,8 +1,9 @@
 <?php
+namespace App\examples;
 
-require_once __DIR__ . "/../src/Entity/User.php";
-require_once __DIR__ . "/../src/Entity/Client.php";
-require_once __DIR__ . "/../src/Entity/Technician.php";
+use App\Entities\User;
+use App\Entities\Client;
+use App\Entities\Technician;
 
 $client = new Client(1, "Alice", "Martin", "alice@example.test");
 $technician = new Technician(2, "Karim", "Dupont", "karim@example.test", "Réseau");

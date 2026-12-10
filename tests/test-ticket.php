@@ -1,9 +1,9 @@
 <?php
 require_once __DIR__ . '/../vendor/autoload.php';
 
-use App\Entity\Ticket;
-use App\Entity\User;
-use App\Entity\Client;
+use App\Entities\Ticket;
+use App\Entities\User;
+use App\Entities\Client;
 
 $camille = new Client(1, "Camille", "Martin", "camille@example.test");
  

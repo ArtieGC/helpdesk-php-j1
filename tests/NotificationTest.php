@@ -1,10 +1,12 @@
 <?php
+require_once __DIR__ . '/../vendor/autoload.php';
+namespace App\tests;
 
-use App\Entity\User;
-use App\Entity\Client;
-use App\Entity\Technician;
-use App\Entity\Comment;
-use App\Entity\Ticket;
+use App\Entities\User;
+use App\Entities\Client;
+use App\Entities\Technician;
+use App\Entities\Comment;
+use App\Entities\Ticket;
 use App\Contract\NotifiableInterface;
 
 $client = new Client(1, "Alice", "Martin", "alice@example.test");

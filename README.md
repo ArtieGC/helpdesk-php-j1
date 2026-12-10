@@ -67,3 +67,13 @@ Dans le bash à la racine du projet (je suis sur linux) :
 J'ai aussi crée le fichier composer.json pour la configuration de composer
 
 ## Exécution
+Depuis la racine du projet :
+- php index.php
+- php examples/demo_relations.php
+- php examples/demo_inheritance.php
+- php examples/demo_polymorphism.php
+
+# Remarques jour 3
+La fin de l'activité 1 est disponible comme demandé au commit `feat: organize project architecture`.
+Certains dossiers ont des noms différents de ceux demandés dans le TP notamment :
+- Entities --> Entities

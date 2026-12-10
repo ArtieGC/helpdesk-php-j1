@@ -1,8 +1,8 @@
 <?php
-namespace App\Entity;
+namespace App\Entities;
 
-use App\Entity\User;
-use App\Entity\Comment;
+use App\Entities\User;
+use App\Entities\Comment;
 use InvalidArgumentException;
 use App\Contract\NotifiableInterface;
 

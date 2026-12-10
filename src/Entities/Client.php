@@ -1,5 +1,5 @@
 <?php
-namespace App\Entity;
+namespace App\Entities;
 
 use App\Contract\NotifiableInterface;
 

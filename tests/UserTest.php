@@ -1,8 +1,8 @@
 <?php
 
-use App\Entity\Client;
-use App\Entity\User;
-use App\Entity\Technician;
+use App\Entities\Client;
+use App\Entities\User;
+use App\Entities\Technician;
 
 
 $client = new Client(1, "Alice", "Martin", "alice@example.test");
