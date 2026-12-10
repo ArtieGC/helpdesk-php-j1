@@ -1,8 +1,10 @@
 <?php
 namespace App\Entity;
 
-use App\Entity\User;
+use App\Entity\Client;
+use App\Entity\Ticket;
 use App\Contract\NotifiableInterface;
+use InvalidArgumentException;
  
 class Comment implements NotifiableInterface
 {
