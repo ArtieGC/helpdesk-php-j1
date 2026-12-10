@@ -1,6 +1,5 @@
 <?php
 require_once __DIR__ . '/../vendor/autoload.php';
-namespace App\tests;
 
 use App\Entities\User;
 use App\Entities\Client;

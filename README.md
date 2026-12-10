@@ -68,10 +68,16 @@ J'ai aussi crée le fichier composer.json pour la configuration de composer
 
 ## Exécution
 Depuis la racine du projet :
-- php index.php
+- php public/index.php
 - php examples/demo_relations.php
 - php examples/demo_inheritance.php
 - php examples/demo_polymorphism.php
+
+## Tests
+- php tests/test-ticket.php
+- php -d zend.assertions=1 tests/TicketTest.php
+- php -d zend.assertions=1 tests/UserTest.php
+- php -d zend.assertions=1 tests/NotificationTest.php
 
 # Remarques jour 3
 La fin de l'activité 1 est disponible comme demandé au commit `feat: organize project architecture`.

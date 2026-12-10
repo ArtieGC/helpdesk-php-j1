@@ -179,4 +179,3 @@ class Ticket implements NotifiableInterface {
 };
  
 ?>
- 

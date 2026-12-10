@@ -1,5 +1,5 @@
 <?php
-
+require_once __DIR__ . '/../vendor/autoload.php';
 use App\Entities\Client;
 use App\Entities\User;
 use App\Entities\Technician;
