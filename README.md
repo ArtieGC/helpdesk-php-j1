@@ -63,8 +63,11 @@ Le message d'un commentaire n'indique pas le numéro du ticket, car Comment ne c
 ## Prérequis d'exécution
 Dans le bash à la racine du projet (je suis sur linux) :
 - sudo dnf install composer
-- composerdump-autoload
+- git clone
+- cd helpdesk-php-j1
+- composer dump-autoload
 J'ai aussi crée le fichier composer.json pour la configuration de composer
+Passage à PHP 8.5 et WAMP à partir du jour 3 activité 2, étant en cours sur Nice j'étais à la base sur mon ordi portable tournant sur Linux avec LAMP. Etant maintenant chez moi je tourne sur mon PC principal sous windows. (Donc pas de changement majeur étant donné que nous ne nécessitions pas l'utilisation dee wamp jusque là)
 
 ## Structure
 - src/Entities : objets métier (Ticket, User, Client, Technician, Comment)
@@ -104,5 +107,12 @@ Depuis la racine du projet :
 
 # Remarques jour 3
 La fin de l'activité 1 est disponible comme demandé au commit `feat: organize project architecture`.
-Certains dossiers ont des noms différents de ceux demandés dans le TP notamment :
-- Entities --> Entities
+Bilan dans docs/bilan-jour-3.md.
+
+## Fonctions PHP hors cours utilisées
+| Élément | Où | Utilité |
+|---|---|---|
+| `??` | `InMemoryTicketRepository::findById()` | Renvoie `null` si l'id n'existe pas, sans erreur « undefined index ». Remplace un `if (isset(...))` en une ligne. |
+| `isset()` / `unset()` | `InMemoryTicketRepository::delete()` | `isset()` vérifie que le ticket existe, `unset()` le retire du tableau. C'est la façon standard de supprimer une case. |
+| `array_values()` | `InMemoryTicketRepository::findAll()` | Renvoie une liste indexée 0, 1, 2… au lieu du tableau indexé par id. |
+| `max()` | `TicketService::createTicket()` | Calcule le prochain id (plus grand id + 1), comme un auto-incrément en mémoire. |
