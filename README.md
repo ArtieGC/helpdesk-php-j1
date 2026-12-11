@@ -66,18 +66,41 @@ Dans le bash à la racine du projet (je suis sur linux) :
 - composerdump-autoload
 J'ai aussi crée le fichier composer.json pour la configuration de composer
 
+## Structure
+- src/Entities : objets métier (Ticket, User, Client, Technician, Comment)
+- src/Repositories : accès aux données (TicketRepositoryInterface, InMemoryTicketRepository)
+- src/Services : règles métier (TicketService)
+- src/Controllers : coordination des demandes (TicketController)
+- src/Exceptions : exceptions spécifiques (vide pour l'instant)
+- public/index.php : point d'entrée, scénario complet
+
 ## Exécution
 Depuis la racine du projet :
 - php public/index.php
+- php examples/demo_repository.php
+- php examples/demo_controller.php
 - php examples/demo_relations.php
 - php examples/demo_inheritance.php
 - php examples/demo_polymorphism.php
+
+## Fonctionnalités
+- Enregistrer, retrouver, lister et supprimer des tickets (repository en mémoire, sans SQL)
+- Créer un ticket : titre et description obligatoires, statut initial "ouvert", demandeur obligatoire
+- Consulter un ticket : erreur "Ticket introuvable : identifiant X." s'il n'existe pas
+- Fermer un ticket : refusé s'il est déjà fermé
+- Supprimer un ticket : erreur si le ticket n'existe pas
 
 ## Tests
 - php tests/test-ticket.php
 - php -d zend.assertions=1 tests/TicketTest.php
 - php -d zend.assertions=1 tests/UserTest.php
 - php -d zend.assertions=1 tests/NotificationTest.php
+- php -d zend.assertions=1 tests/TicketServiceTest.php
+
+## Limites connues
+- Les tickets sont stockés en mémoire : ils disparaissent à la fin du script.
+- Les erreurs utilisent RuntimeException et InvalidArgumentException, pas encore d'exception personnalisée (activité 7).
+- Le statut est une chaîne de caractères ("ouvert", "en_cours", "ferme"), pas encore une enum (activité 8).
 
 # Remarques jour 3
 La fin de l'activité 1 est disponible comme demandé au commit `feat: organize project architecture`.

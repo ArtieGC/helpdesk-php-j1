@@ -1,29 +1,45 @@
 <?php
 require_once __DIR__ . '/../vendor/autoload.php';
 
-use App\Entities\Ticket;
 use App\Entities\Client;
-use App\Entities\User;
-use App\Entities\Comment;
+use App\Repositories\InMemoryTicketRepository;
+use App\Services\TicketService;
+use App\Controllers\TicketController;
 
+function displayTickets(array $tickets): void
+{
+    foreach ($tickets as $ticket) {
+        echo $ticket->getId() . " | " . $ticket->getTitle() . " | " . $ticket->getStatus() . "\n";
+    }
+}
+
+// Assemblage des couches : repository -> service -> contrôleur
+$repository = new InMemoryTicketRepository();
+$service = new TicketService($repository);
+$controller = new TicketController($service);
+
+// 1. Utilisateur demandeur
 $camille = new Client(1, "Camille", "Martin", "camille@example.test");
- 
-$ticket1 = new Ticket(1, "Ordinateur ne démarre plus", "L'écran reste noir.", $camille, "haute", "ouvert");
-$ticket2 = new Ticket(2, "Problème de connexion Wi-Fi", "Le réseau se coupe.", $camille, "normale", "ouvert");
-$ticket3 = new Ticket(3, "Accès à la messagerie impossible", "Mot de passe refusé.", $camille, "critique", "ouvert");
 
-echo "--- Etat initial ---\n";
-$ticket1->display();
-$ticket2->display();
-$ticket3->display();
- 
-$ticket1->changePriority("critique");
-$ticket2->changeTitle("Wi-Fi hors service");
-$ticket3->close("ferme");
- 
+// 2-3. Création des deux tickets
+$ticket1 = $controller->create("Écran noir au démarrage", "L'écran reste noir après l'allumage.", $camille);
+$ticket2 = $controller->create("Problème de messagerie", "Impossible d'envoyer des mails.", $camille);
 
-echo "--- Etat final ---\n";
-$ticket1->display();
-$ticket2->display();
-$ticket3->display(); 
-?>
+// 4. Liste des tickets
+echo "--- Liste des tickets ---\n";
+displayTickets($controller->index());
+
+// 5. Consultation du premier ticket
+echo "--- Détail du ticket " . $ticket1->getId() . " ---\n";
+$controller->show($ticket1->getId())->display();
+
+// 6. Fermeture du premier ticket
+$controller->close($ticket1->getId());
+
+// 7-8. Nouvelle liste : le premier ticket est fermé
+echo "--- Liste après fermeture ---\n";
+displayTickets($controller->index());
+
+// 9-10. Seconde fermeture : le service refuse
+echo "--- Seconde fermeture du ticket " . $ticket1->getId() . " ---\n";
+$controller->close($ticket1->getId());
