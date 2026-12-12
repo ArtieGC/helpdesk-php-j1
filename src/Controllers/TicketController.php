@@ -1,51 +1,59 @@
 <?php
+
 namespace App\Controllers;
 
-use App\Entities\Ticket;
-use App\Entities\User;
 use App\Services\TicketService;
 use InvalidArgumentException;
+use PDOException;
 use RuntimeException;
 
 class TicketController
 {
     public function __construct(
-        private TicketService $ticketService
-    ) {
-    }
+        private TicketService $service
+    ) {}
 
-    public function index(): array
+    public function index(array $user): array
     {
-        return $this->ticketService->getAllTickets();
+        return $this->service->getTicketsForUser($user);
     }
 
-    public function show(int $id): ?Ticket
-    {
-        try {
-            return $this->ticketService->getTicket($id);
-        } catch (RuntimeException $e) {
-            echo "Erreur : " . $e->getMessage() . "\n";
-            return null;
-        }
-    }
-
-    public function create(string $title, string $description, User $creator): ?Ticket
+    public function store(array $user): string
     {
         try {
-            return $this->ticketService->createTicket($title, $description, $creator);
+            $this->service->createTicket(
+                $_POST['title'] ?? '',
+                $_POST['description'] ?? '',
+                $_POST['priority'] ?? '',
+                (int) $user['id']
+            );
         } catch (InvalidArgumentException $e) {
-            echo "Erreur : " . $e->getMessage() . "\n";
-            return null;
+            return $e->getMessage();
+        } catch (PDOException $e) {
+            return 'Erreur technique lors de l\'enregistrement.';
         }
+
+        header('Location: index.php');
+        exit;
     }
 
-    public function close(int $id): ?Ticket
+    public function updateStatus(array $user): string
     {
         try {
-            return $this->ticketService->closeTicket($id);
+            $this->service->changeStatus(
+                (int) ($_POST['id'] ?? 0),
+                $_POST['status'] ?? '',
+                $user
+            );
+        } catch (InvalidArgumentException $e) {
+            return $e->getMessage();
+        } catch (PDOException $e) {
+            return 'Erreur technique lors de la modification.';
         } catch (RuntimeException $e) {
-            echo "Erreur : " . $e->getMessage() . "\n";
-            return null;
+            return $e->getMessage();
         }
+
+        header('Location: index.php');
+        exit;
     }
 }
