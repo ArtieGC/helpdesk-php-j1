@@ -116,3 +116,50 @@ Bilan dans docs/bilan-jour-3.md.
 | `isset()` / `unset()` | `InMemoryTicketRepository::delete()` | `isset()` vérifie que le ticket existe, `unset()` le retire du tableau. C'est la façon standard de supprimer une case. |
 | `array_values()` | `InMemoryTicketRepository::findAll()` | Renvoie une liste indexée 0, 1, 2… au lieu du tableau indexé par id. |
 | `max()` | `TicketService::createTicket()` | Calcule le prochain id (plus grand id + 1), comme un auto-incrément en mémoire. |
+
+# Jour 4
+
+## Prérequis d'exécution
+Dans PowerShell à la racine du projet (WAMP avec PHP 8.5, MySQL 9.7 et l'extension pdo_mysql) :
+- composer dump-autoload
+- importer database/schema.sql dans phpMyAdmin (crée la base helpdesk et ses tables)
+- php database/seed.php (crée les utilisateurs de test)
+
+Les paramètres de connexion sont des variables d'environnement, listées dans .env.example. Par défaut ce sont ceux de WAMP (root sans mot de passe, port 3306).
+
+## Exécution
+- http://localhost/helpdesk-php-j1/public/login.php
+- Comptes de test, mot de passe MotDePasseTest123! : camille@example.test et alice@example.test (user), thomas@example.test (technician)
+
+## Tests
+- php tests/connection.php
+- php -d zend.assertions=1 tests/ticket-crud.php
+- php -d zend.assertions=1 tests/authentication.php
+- php -d zend.assertions=1 tests/security.php
+
+## Base de données
+La base helpdesk contient deux tables, users et tickets, chacune avec un id auto-incrémenté comme clé primaire. La clé étrangère tickets.user_id pointe vers users.id avec ON DELETE RESTRICT : on ne peut pas créer un ticket pour un utilisateur qui n'existe pas, ni supprimer un utilisateur qui a encore des tickets. Un ticket doit toujours avoir un auteur pour savoir qui l'a demandé et qui a le droit de le consulter. L'e-mail est unique car il sert d'identifiant de connexion : deux comptes avec le même e-mail seraient impossibles à distinguer. Les mots de passe sont stockés hachés, jamais en clair.
+
+## Fonctionnalités
+L'utilisateur se connecte avec son e-mail et son mot de passe, puis arrive sur la liste des tickets, accessible uniquement une fois connecté, avec un lien pour se déconnecter. Il peut créer un ticket avec un titre obligatoire, une description d'au moins 10 caractères et une priorité (low, normal, high, urgent) ; le ticket démarre au statut open. Un utilisateur simple ne voit que ses propres tickets. Un technicien ou un administrateur voit tous les tickets et peut changer leur statut (open, in_progress, waiting, closed).
+
+## Tests de sécurité réalisés
+Un titre avec des apostrophes et une tentative d'injection SQL sont enregistrés comme du simple texte grâce aux requêtes préparées. Une balise HTML saisie dans un ticket s'affiche en texte au lieu d'être interprétée grâce à htmlspecialchars. Un formulaire envoyé sans jeton CSRF ou avec un mauvais jeton est refusé (erreur 403 « Requete non autorisee. »). Sans être connecté, la page des tickets redirige vers login.php. Un utilisateur ne peut pas consulter le ticket d'un autre, et un utilisateur simple ne peut pas changer un statut. Ces cas sont vérifiés par tests/security.php et par les captures du dossier Captures.
+
+# Remarques jour 4
+J'ai suivi le Cours4 : le repository et le service prennent des paramètres simples plutôt que des objets Ticket, car mon entité Ticket utilise des valeurs en français ("normale", "ouvert") qui ne correspondent pas au schéma SQL du TP.
+Les redirections sont relatives (login.php et pas /login.php) car WAMP sert le projet dans un sous-dossier.
+AUtres :
+- Le repository renvoie des tableaux, pas encore des objets Ticket (Partie 3).
+- tests/TicketServiceTest.php et examples/demo_controller.php ne tournent plus car TicketService utilise maintenant MySQL. Ils restent fonctionnels sur la branche j3.
+- seed.php ne peut être lancé qu'une fois (e-mails uniques).
+
+## Fonctions PHP hors cours utilisées
+| Élément | Où | Utilité |
+|---|---|---|
+| `getenv()` | `Database::getConnection()` | Lit les paramètres de connexion, avec une valeur par défaut grâce à `?:`. |
+| `static` / `self::` | `Database` | Garde une seule connexion partagée par toute l'application. |
+| `password_hash()` / `password_verify()` | `seed.php` / `AuthService` | Hache le mot de passe, puis le vérifie sans jamais le comparer en clair. |
+| `session_regenerate_id()` / `session_destroy()` | `login.php` / `logout.php` | Change l'identifiant de session à la connexion et supprime la session à la déconnexion. |
+| `isset()` / `strlen()` | `index.php` / `TicketService` | Vérifie qu'un utilisateur est connecté, et la longueur de la description. |
+| `if (...): ... endif;` | `login.php`, `index.php` | Syntaxe du `if` plus lisible au milieu du HTML. |
