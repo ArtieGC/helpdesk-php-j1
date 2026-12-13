@@ -21,8 +21,8 @@ Revue réalisée le 13/12/2026 sur la version finale du jour 5.
 |---|---|
 | Titre avec apostrophes (« L'écran ne s'allume plus ») | Enregistré et affiché tel quel (tests/security.php) |
 | Tentative d'injection SQL (`x' OR '1'='1`) | Enregistrée comme du texte (tests/security.php) |
-| Balise HTML dans le titre (`<b>Test</b>`, ticket 7) | Affichée en texte, non interprétée |
-| Priorité « critique » envoyée hors formulaire | Refusée : « Priorité invalide. » |
+| Balise HTML dans le titre (`<b>Test</b>`, ticket 7) | Affichée en texte, non interprétée (Captures/3.3-apostrophes-html.png) |
+| Priorité « critique » envoyée hors formulaire | Refusée : « Priorité invalide. » (Captures/3.3-priorite-invalide.png) |
 | Statut « resolu » envoyé hors formulaire | Refusé : « Statut invalide. » |
 | Base inaccessible (port 9999) | « Connexion à la base impossible. », sans mot de passe ni requête |
 | Champ envoyé en tableau (`title[]=x`) | « Erreur technique lors de l'enregistrement. », détail dans le journal PHP |
