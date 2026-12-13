@@ -27,7 +27,7 @@ try {
 
 $user = $_SESSION['user'];
 $controller = new TicketController(new TicketService(new TicketRepository($pdo)));
-$message = '';
+$error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $token = $_POST['csrf_token'] ?? '';
@@ -37,85 +37,73 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit('Requete non autorisee.');
     }
 
-    if (($_POST['action'] ?? '') === 'status') {
-        $message = $controller->updateStatus($user);
-    } else {
-        $message = $controller->store($user);
-    }
+    $error = $controller->updateStatus($user);
 }
+
+$success = $_SESSION['success'] ?? '';
+unset($_SESSION['success']);
 
 $tickets = $controller->index($user);
 $csrf = htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8');
+$statuses = ['open', 'in_progress', 'waiting', 'closed'];
+$statusColors = ['open' => 'primary', 'in_progress' => 'warning', 'waiting' => 'secondary', 'closed' => 'success'];
+$priorityColors = ['low' => 'secondary', 'normal' => 'info', 'high' => 'warning', 'urgent' => 'danger'];
+$pageTitle = 'Tickets';
+
+require __DIR__ . '/../views/layout/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Helpdesk - Tickets</title>
-</head>
-<body>
-    <p>
-        <?= htmlspecialchars($user['firstname'] . ' ' . $user['lastname'] . ' (' . $user['role'] . ')', ENT_QUOTES, 'UTF-8') ?>
-        - <a href="logout.php">Se déconnecter</a>
-    </p>
+<h1 class="mb-4">Tickets</h1>
 
-    <?php if ($message !== ''): ?>
-        <p><?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?></p>
-    <?php endif; ?>
+<?php if ($success !== ''): ?>
+    <div class="alert alert-success"><?= htmlspecialchars($success, ENT_QUOTES, 'UTF-8') ?></div>
+<?php endif; ?>
 
-    <h1>Nouveau ticket</h1>
-    <form method="POST" action="index.php">
-        <input type="hidden" name="csrf_token" value="<?= $csrf ?>">
-        <label>Titre <input type="text" name="title" required maxlength="180"></label>
-        <label>Description <textarea name="description" required></textarea></label>
-        <label>Priorité
-            <select name="priority">
-                <option value="low">low</option>
-                <option value="normal" selected>normal</option>
-                <option value="high">high</option>
-                <option value="urgent">urgent</option>
-            </select>
-        </label>
-        <button type="submit">Créer le ticket</button>
-    </form>
+<?php if ($error !== ''): ?>
+    <div class="alert alert-danger"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></div>
+<?php endif; ?>
 
-    <h1>Tickets</h1>
-    <table>
-        <tr>
-            <th>ID</th>
-            <th>Titre</th>
-            <th>Description</th>
-            <th>Priorité</th>
-            <th>Statut</th>
-            <th>Créé le</th>
-            <th>Action</th>
-        </tr>
-        <?php foreach ($tickets as $ticket): ?>
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
             <tr>
-                <td><?= (int) $ticket['id'] ?></td>
-                <td><?= htmlspecialchars($ticket['title'], ENT_QUOTES, 'UTF-8') ?></td>
-                <td><?= htmlspecialchars($ticket['description'], ENT_QUOTES, 'UTF-8') ?></td>
-                <td><?= htmlspecialchars($ticket['priority'], ENT_QUOTES, 'UTF-8') ?></td>
-                <td><?= htmlspecialchars($ticket['status'], ENT_QUOTES, 'UTF-8') ?></td>
-                <td><?= htmlspecialchars($ticket['created_at'], ENT_QUOTES, 'UTF-8') ?></td>
-                <td>
-                    <?php if ($user['role'] !== 'user'): ?>
-                        <form method="POST" action="index.php">
-                            <input type="hidden" name="csrf_token" value="<?= $csrf ?>">
-                            <input type="hidden" name="action" value="status">
-                            <input type="hidden" name="id" value="<?= (int) $ticket['id'] ?>">
-                            <select name="status">
-                                <option value="open">open</option>
-                                <option value="in_progress">in_progress</option>
-                                <option value="waiting">waiting</option>
-                                <option value="closed">closed</option>
-                            </select>
-                            <button type="submit">Modifier</button>
-                        </form>
-                    <?php endif; ?>
-                </td>
+                <th>ID</th>
+                <th>Titre</th>
+                <th>Priorité</th>
+                <th>Statut</th>
+                <th>Créé le</th>
+                <th>Action</th>
             </tr>
-        <?php endforeach; ?>
+        </thead>
+        <tbody>
+            <?php foreach ($tickets as $ticket): ?>
+                <tr>
+                    <td><?= (int) $ticket['id'] ?></td>
+                    <td><?= htmlspecialchars($ticket['title'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><span class="badge text-bg-<?= $priorityColors[$ticket['priority']] ?>"><?= htmlspecialchars($ticket['priority'], ENT_QUOTES, 'UTF-8') ?></span></td>
+                    <td><span class="badge text-bg-<?= $statusColors[$ticket['status']] ?>"><?= htmlspecialchars($ticket['status'], ENT_QUOTES, 'UTF-8') ?></span></td>
+                    <td><?= htmlspecialchars($ticket['created_at'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a class="btn btn-sm btn-primary" href="show.php?id=<?= (int) $ticket['id'] ?>">Consulter</a>
+                            <?php if ($user['role'] !== 'user'): ?>
+                                <form method="POST" action="index.php" class="d-flex gap-2">
+                                    <input type="hidden" name="csrf_token" value="<?= $csrf ?>">
+                                    <input type="hidden" name="id" value="<?= (int) $ticket['id'] ?>">
+                                    <label class="visually-hidden" for="status-<?= (int) $ticket['id'] ?>">Statut</label>
+                                    <select class="form-select form-select-sm" id="status-<?= (int) $ticket['id'] ?>" name="status">
+                                        <?php foreach ($statuses as $status): ?>
+                                            <option value="<?= $status ?>" <?= $status === $ticket['status'] ? 'selected' : '' ?>><?= $status ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary">Modifier</button>
+                                </form>
+                            <?php endif; ?>
+                        </div>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
     </table>
-</body>
-</html>
+</div>
+
+<?php require __DIR__ . '/../views/layout/footer.php'; ?>
