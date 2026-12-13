@@ -163,3 +163,48 @@ AUtres :
 | `session_regenerate_id()` / `session_destroy()` | `login.php` / `logout.php` | Change l'identifiant de session à la connexion et supprime la session à la déconnexion. |
 | `isset()` / `strlen()` | `index.php` / `TicketService` | Vérifie qu'un utilisateur est connecté, et la longueur de la description. |
 | `if (...): ... endif;` | `login.php`, `index.php` | Syntaxe du `if` plus lisible au milieu du HTML. |
+
+# Jour 5
+
+## Présentation
+Le jour 5 stabilise, teste et livre l'application : un utilisateur dépose et suit ses tickets, un technicien les traite.
+
+## Fonctionnalités disponibles
+Connexion, liste, création, détail et changement de statut des tickets sont fonctionnels. Un utilisateur simple ne voit que ses tickets. L'attribution à un technicien, la recherche et la pagination ne sont pas réalisées.
+
+## Technologies
+PHP 8.5, MySQL avec PDO, Bootstrap 5.3 et l'autoload de Composer.
+
+## Prérequis
+PHP 8.4 ou plus avec pdo_mysql et mbstring, MySQL ou MariaDB, et Composer (WAMP fournit le reste).
+
+## Installation
+Cloner le dépôt dans C:\wamp64\www puis lancer `composer dump-autoload` à la racine.
+
+## Configuration de la base de données
+Importer database/schema.sql dans phpMyAdmin sur un serveur sans base helpdesk, puis lancer `php database/seed.php` une seule fois. La connexion utilise les variables de .env.example, sinon les valeurs de WAMP (root sans mot de passe).
+
+## Lancement
+Avec WAMP : http://localhost/helpdesk-php-j1/public/login.php. Sans WAMP : `php -S localhost:8000 -t public`, puis http://localhost:8000/login.php.
+
+## Comptes de démonstration (fictifs uniquement)
+camille@example.test et alice@example.test (user), thomas@example.test (technician), mot de passe MotDePasseTest123!.
+
+## Tests et recette
+Les tests du jour 4 se lancent toujours de la même façon. La recette, la revue de sécurité et la checklist de livraison sont dans docs/ (recette-j5.md, revue-securite-j5.md, livraison-j5.md), les captures dans Captures/.
+
+## Limites connues
+Voir docs/recette-j5.md et docs/revue-securite-j5.md.
+
+## Auteur et contexte pédagogique
+Arthur (ArtieGC), formation PHP 8 et POO de l'IPSSI.
+
+# Remarques jour 5
+La recette a révélé six anomalies, toutes corrigées, dont l'absence de page de détail et un titre trop long tronqué en base. Elles sont décrites dans docs/recette-j5.md.
+
+## Fonctions PHP hors cours utilisées
+| Élément | Où | Utilité |
+|---|---|---|
+| `mb_strlen()` | `TicketService` | Compte les caractères et non les octets, pour respecter la limite de 180 caractères même avec des accents. |
+| `unset()` | `index.php` | Affiche le message de succès une seule fois. |
+| `? :` (ternaire) | `index.php` | Présélectionne le statut actuel. |
