@@ -21,7 +21,7 @@
 | Aucun secret n'est versionné | OK | `.env` ignoré, `git ls-files` ne contient que `.env.example` |
 | Les scripts SQL sont présents et utilisables | OK | schema.sql et seed.php testés sur une base MariaDB vide |
 | Le README permet l'installation | OK | Section « Jour 5 » du README |
-| Les limites connues sont documentées | OK | README, docs/recette-j5.md, docs/revue-securite-j5.md |
+| Les limites connues sont documentées | OK | docs/recette-j5.md, docs/revue-securite-j5.md |
 | Le dépôt GitHub est à jour | Après le push | Commit « TP 5 fin » visible sur `main` et `j5` |
 
 ## Checklist GitHub
