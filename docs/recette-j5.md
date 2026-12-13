@@ -21,7 +21,7 @@ Statuts possibles : PASS, FAIL, BLOCKED, N/A.
 
 ## Scénarios
 
-Passage 1 : version du jour 4, avant corrections. Passage 2 : version finale, après corrections.
+Passage 1 : version du jour 4, avant corrections. Passage 2 : version finale, après corrections. Les captures viennent d'un troisième passage manuel dans Firefox, sur les tickets 18 et 19.
 
 | ID | Scénario | Données et action | Résultat attendu | Résultat observé (passage 2) | Passage 1 | Passage 2 | Preuve |
 |---|---|---|---|---|---|---|---|
