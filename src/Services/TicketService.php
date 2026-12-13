@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Exceptions\TicketNotFoundException;
 use App\Repositories\TicketRepository;
 use InvalidArgumentException;
 use RuntimeException;
@@ -19,6 +20,10 @@ class TicketService
     {
         if (trim($title) === '') {
             throw new InvalidArgumentException('Le titre est obligatoire.');
+        }
+
+        if (mb_strlen($title) > 180) {
+            throw new InvalidArgumentException('Le titre ne doit pas dépasser 180 caractères.');
         }
 
         if (strlen(trim($description)) < 10) {
@@ -46,7 +51,7 @@ class TicketService
         $ticket = $this->repository->findById($id);
 
         if ($ticket === null) {
-            throw new RuntimeException('Ticket introuvable.');
+            throw new TicketNotFoundException('Ticket introuvable.');
         }
 
         if ($user['role'] === 'user' && (int) $ticket['user_id'] !== (int) $user['id']) {
